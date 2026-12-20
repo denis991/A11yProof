@@ -62,7 +62,7 @@ A11yProof will not reduce accessibility to an opaque single-number score. Report
 
 ## Project status
 
-<badge color="warning">Documentation-first</badge>
+**Status: documentation-first.**
 
 The repository currently contains product and architecture documentation, but no browser runner, package manifest, executable command, or automated test suite.
 
