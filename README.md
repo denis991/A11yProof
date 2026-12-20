@@ -1,80 +1,98 @@
 <div align="center">
+  <img src="docs/images/a11yproof-mark.svg" width="96" height="96" alt="A11yProof mark">
 
-# A11yProof
+  # A11yProof
 
-**Turn accessibility findings into work developers can act on.**
+  **Find accessibility issues where people experience them: in the browser.**
 
-A browser-based accessibility auditing toolkit that connects automated checks with page context, evidence, and practical remediation guidance.
+  Repeatable web accessibility audits with page context, evidence, and remediation guidance developers can use.
 
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Project status](https://img.shields.io/badge/status-documentation--first-lightgrey)
+  [English](README.md) · Translations planned: Русский · Español · 한국어 · 日本語 · 中文
 
-English · Russian (planned) · Spanish (planned) · Korean (planned) · Japanese (planned) · Chinese (planned)
+  [![Project brief](https://img.shields.io/badge/Explore-Product%20brief-58c99a?style=for-the-badge&labelColor=131619)](docs/PRODUCT.md)
+  [![MIT License](https://img.shields.io/badge/License-MIT-4e49ff?style=for-the-badge&labelColor=131619)](LICENSE)
+  ![Status](https://img.shields.io/badge/Stage-Design%20phase-687782?style=for-the-badge&labelColor=131619)
 
+  ![Accessibility](https://img.shields.io/badge/Web-Accessibility-58c99a)
+  ![Browser auditing](https://img.shields.io/badge/Browser-Auditing-58c99a)
+  ![Actionable findings](https://img.shields.io/badge/Reports-Actionable%20findings-58c99a)
 </div>
 
----
+![A11yProof planned workflow](docs/images/a11yproof-workflow.svg)
 
-## Why A11yProof?
+<p align="center"><sub>Product workflow concept — not a screenshot of a running application.</sub></p>
 
-An accessibility report is only useful when a developer can understand where a problem occurs, why it matters, and how to investigate it. Static checks alone cannot observe every rendered state or interaction. Browser checks add important context, but they still cover only part of the accessibility picture.
+## What you get
 
-A11yProof is designed to run repeatable audits against web pages and turn the results into findings that fit a development and quality-assurance workflow.
+| Inspect | Understand | Improve |
+| --- | --- | --- |
+| Run selected checks against rendered pages and configured states. | See the rule, impact, selector, and evidence behind each finding. | Track fixes and repeat the audit as the interface changes. |
 
-## What it is designed to do
+Accessibility findings are useful when they lead to a concrete next step. A11yProof is designed to connect an automated rule result to the page element and context a developer needs to investigate.
 
-| Capability | What it is for |
-|---|---|
-| Browser-driven audits | Inspect rendered pages rather than source markup alone |
-| Route and state discovery | Run checks against configured pages and relevant interaction states |
-| Normalized findings | Include rule, impact, selector, evidence, and remediation guidance |
-| Reports | Export structured JSON and readable summaries |
-| CI policy | Apply explicit severity thresholds while retaining the underlying findings |
+- **Browser-driven audits** inspect rendered pages, not only source markup.
+- **Route and state coverage** lets teams define which pages and interaction states matter.
+- **Consistent findings** include the rule, impact, selector, evidence, and remediation guidance.
+- **Readable and JSON reports** support both developer review and automation.
+- **CI thresholds** can make selected findings visible during delivery without hiding the underlying results.
 
-The first usable release should complete one clear workflow: load a supplied page, run selected automated checks, and produce a report that a developer can investigate.
+## How an audit works
 
-## How an audit should work
+1. **Choose a target** such as a URL or a local test environment.
+2. **Open the page** in a controlled browser session.
+3. **Run selected rules** against the rendered document and configured states.
+4. **Normalize findings** into a consistent report with evidence and context.
+5. **Review and repeat** the audit after fixes or interface changes.
 
-1. **Choose a target** such as a supplied URL or a local test environment.
-2. **Launch a controlled browser session** and load the configured page.
-3. **Run selected accessibility rules** against the rendered document.
-4. **Normalize findings** so each result carries consistent context and evidence.
-5. **Review or export** the report for development and CI workflows.
+The first planned vertical slice uses Playwright to audit a page and produce a normalized finding report.
 
-## Architecture boundaries
+## Quick start
 
-| Component | Responsibility |
-|---|---|
-| Browser runner | Launch controlled sessions and load target pages |
-| Route/state discovery | Collect configured routes and relevant interaction states |
-| Audit adapter | Run selected rules against rendered pages |
-| Finding model | Normalize impact, rule, selector, evidence, and remediation |
-| CI policy | Apply explicit thresholds without hiding findings |
-| Reporters | Generate readable and JSON reports |
+A11yProof is in the design phase. There is no browser runner, package manifest, or audit command in the repository yet.
 
-Browser orchestration should remain separate from the finding model. This makes it possible to change browser setup or reporting without changing the meaning of an accessibility result.
+To explore the project:
 
-## Important limits
+```bash
+git clone https://github.com/denis991/A11yProof.git
+cd A11yProof
+```
+
+| Command | What it does |
+| --- | --- |
+| `git clone` | Downloads the design documents and repository structure. |
+| `cd A11yProof` | Opens the repository locally. |
+
+The first executable release will document browser prerequisites, installation, target configuration, audit commands, and report formats after those details are implemented and tested.
+
+## What automated checks can—and cannot—tell you
 
 Automated tools detect only a subset of accessibility barriers. A passing report does not prove WCAG conformance and does not replace keyboard testing, assistive-technology testing, or expert review.
 
-A11yProof will not reduce accessibility to an opaque single-number score. Reports should preserve individual findings and explain the evidence behind them.
+A11yProof will keep individual findings visible instead of reducing accessibility to an opaque score. Reports should show what was checked, what was found, and which questions still need human review.
 
-## Project status
+## Develop
 
-**Status: documentation-first.**
+The architecture separates browser orchestration from the meaning and presentation of findings:
 
-The repository currently contains product and architecture documentation, but no browser runner, package manifest, executable command, or automated test suite.
+| Component | Responsibility |
+| --- | --- |
+| Browser runner | Launch controlled sessions and load explicitly supplied targets. |
+| Route/state discovery | Collect configured routes and relevant interaction states. |
+| Audit adapter | Run selected accessibility rules against rendered pages. |
+| Finding model | Normalize rule, impact, selector, evidence, and remediation. |
+| CI policy | Apply explicit severity thresholds without suppressing findings. |
+| Reporters | Generate readable summaries and JSON output. |
 
-The first implementation milestone is a Playwright-driven page audit with a normalized finding report. Installation and usage commands will be added after the executable baseline is committed and verified.
-
-## Repository layout
+Current repository layout:
 
 ```text
 A11yProof/
 ├── README.md
 ├── LICENSE
 ├── docs/
+│   ├── images/
+│   │   ├── a11yproof-mark.svg
+│   │   └── a11yproof-workflow.svg
 │   ├── README.md
 │   ├── PRODUCT.md
 │   ├── ARCHITECTURE.md
@@ -83,18 +101,22 @@ A11yProof/
     └── .gitkeep
 ```
 
-The planned component responsibilities are described in [the architecture proposal](docs/ARCHITECTURE.md). Source directories will follow the actual implementation rather than being created as empty scaffolding.
+Keep browser setup, auditing, finding normalization, and report generation independently testable. Add route discovery or CI policy only when the first audit workflow needs it.
+
+## Project boundaries
+
+A11yProof is an automated auditing aid, not a certification service. It will not claim complete WCAG conformance from automated checks alone or replace testing with people who use assistive technologies.
 
 ## Documentation
 
-- [Documentation index](docs/README.md)
 - [Product brief and MVP](docs/PRODUCT.md)
 - [Architecture proposal](docs/ARCHITECTURE.md)
-- [Development workflow](docs/DEVELOPMENT.md)
+- [Development guide](docs/DEVELOPMENT.md)
+- [Documentation index](docs/README.md)
 
 ## Contributing
 
-Useful contributions include reproducible test pages, clear finding examples, and improvements to rule context or remediation guidance. Please describe the browser, page state, and validation performed when reporting a problem.
+Useful contributions include reproducible test pages, examples of dynamic interaction states, and clear reports for accessibility rules. Include browser and page context, the exact state that was audited, and the validation you performed.
 
 ## License
 
