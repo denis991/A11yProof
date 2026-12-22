@@ -110,6 +110,7 @@ A11yProof is an automated auditing aid, not a certification service. It will not
 ## Documentation
 
 - [Product brief and MVP](docs/PRODUCT.md)
+- [Project roadmap](docs/ROADMAP.md)
 - [Architecture proposal](docs/ARCHITECTURE.md)
 - [Development guide](docs/DEVELOPMENT.md)
 - [Documentation index](docs/README.md)
