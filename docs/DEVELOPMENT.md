@@ -1,36 +1,42 @@
 # Development guide
 
-## Current state
+## Runtime and browser
 
-This repository is documentation-first. No application entry point, dependency manifest, or runnable development command has been added yet. Do not assume that `npm run dev`, tests, or builds are available until their scripts are committed and verified.
+A11yProof uses native Node.js ES modules and Node.js 22 or newer. The audit runner uses Playwright as an optional peer dependency. Install it in the consuming environment and install Chromium:
 
-## Planned toolchain
+```bash
+npm install --save-dev playwright
+npx playwright install chromium
+```
 
-TypeScript and Node.js are the proposed baseline. The exact Node.js version, package manager, module format, scripts, and dependencies will be selected in the first implementation task and recorded here.
+The pure rule engine and tests do not require a browser.
 
-## Planned repository conventions
+## Validate
 
-- Keep implementation code under `src/`.
-- Keep product, architecture, and contributor documentation under `docs/`.
-- Add tests alongside the test strategy selected for the first implementation; avoid duplicating coverage.
-- Keep configuration files at the root only when required by the toolchain.
-- Prefer small modules with explicit responsibilities and stable interfaces.
-- Do not add dependencies without a concrete requirement.
+```bash
+npm test
+npm run check
+```
 
-## Commands
+## Run one explicit target
 
-The commands below are intentionally not listed yet: there is no package manifest or executable code to run. The first implementation change must add the actual scripts and replace this section with commands copied from the verified package configuration.
+```bash
+node src/cli.mjs https://example.com --format json
+node src/cli.mjs https://example.com --format md --out report.md --timeout 20000
+```
 
-## Engineering workflow
+The runner opens only the supplied URL; it does not crawl links or discover routes. Target URLs must be absolute HTTP(S) URLs without embedded credentials.
 
-1. Read the product brief and architecture proposal before changing scope.
-2. Inspect the existing implementation and current branch state before editing.
-3. Preserve correct existing behavior; make the smallest change that solves the task.
-4. Add or update tests for genuinely new behavior and regressions in the existing test suite.
-5. Run focused checks first; do not repeat unusually long checks without a clear reason.
-6. Review the final diff for unrelated changes, secrets, generated files, and inaccurate documentation.
-7. Update documentation when behavior, configuration, or supported formats change.
+## Rule coverage
 
-## Definition of done
+The first rule set checks document language/title, missing image alt attributes, accessible names for buttons and links, names for form controls, heading-level jumps, duplicate IDs, the main landmark, and viewport zoom restrictions.
 
-A change is complete when its acceptance criteria are met, relevant checks pass, limitations are documented, and the repository documentation accurately reflects the resulting code.
+The browser collector returns structural indicators and selectors rather than a dump of page text. Rule results are normalized and sorted for reproducibility.
+
+## Test boundaries
+
+Node's built-in test runner covers target validation, the pure analyzer, stable finding output, and Markdown reporting. The live Playwright navigation path requires the optional peer dependency and a locally installed browser; integration tests against external sites are intentionally not part of the default test suite.
+
+## Accessibility claim boundary
+
+Automated checks can detect only a subset of accessibility barriers. No report from this tool proves complete WCAG conformance or replaces keyboard, screen-reader, assistive-technology, and human review.
