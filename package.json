@@ -1,0 +1,15 @@
+{
+  "name": "@denis991/a11yproof",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Browser-observed accessibility checks with normalized, evidence-backed findings.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/analyze.mjs && node --check src/collect.mjs && node --check src/playwright-runner.mjs && node --check src/cli.mjs"
+  },
+  "peerDependencies": { "playwright": ">=1.50.0" },
+  "peerDependenciesMeta": { "playwright": { "optional": true } },
+  "license": "MIT"
+}
